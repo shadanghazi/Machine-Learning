@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf8f1">
+    <title>Mental health score predictor • Mindwell</title>
+    <link rel="icon" href="static/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="static/styles.css">
+    <script src="static/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#predictor">Skip to questions</a>
+    <header>
+      <div class="brand" translate="no">
+        <img src="static/mark.svg" width="42" height="42" alt="">
+        Mindwell
+      </div>
+      <nav aria-label="Information">
+        <button type="button" data-dialog="guide"><svg aria-hidden="true"><use href="static/icons.svg#help"></use></svg>How it works</button>
+        <button type="button" data-dialog="privacy"><svg aria-hidden="true"><use href="static/icons.svg#shield"></use></svg>Privacy</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="intro">
+        <p class="eyebrow">Student wellbeing</p>
+        <h1>Mental health <em>score predictor</em></h1>
+        <p class="description">Get a personalized estimate based on your social media use, daily habits, and stress level.</p>
+        <p class="credit">Developed by <strong translate="no">Shadan Ghazi</strong></p>
+      </div>
+      <img class="landscape" src="static/valley.webp" alt="" width="2172" height="724" fetchpriority="high">
+
+      <section id="predictor" aria-label="Score predictor" tabindex="-1">
+        <ol class="steps" aria-label="Progress">
+          <li aria-current="step"><span>1</span>Profile</li>
+          <li><span>2</span>Social media</li>
+          <li><span>3</span>Lifestyle</li>
+        </ol>
+        <noscript>Enable JavaScript to complete the form and request your score.</noscript>
+        <form id="questions" method="post" action="/predict" autocomplete="off" novalidate hidden>
+          <section aria-labelledby="profile-heading">
+            <h2 id="profile-heading" tabindex="-1">About you</h2>
+            <div class="field">
+              <label for="Age">Age</label>
+              <div class="control">
+                <svg aria-hidden="true"><use href="static/icons.svg#calendar"></use></svg>
+                <input id="Age" name="Age" type="number" inputmode="numeric"
+                  min="10" max="100" step="1" placeholder="Enter your age…" required>
+                <span>years</span>
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend>Gender</legend>
+              <div class="choices">
+                <label>
+                  <input type="radio" name="Gender" value="Male" required>
+                  <svg aria-hidden="true"><use href="static/icons.svg#male"></use></svg> Male
+                </label>
+                <label>
+                  <input type="radio" name="Gender" value="Female" required>
+                  <svg aria-hidden="true"><use href="static/icons.svg#female"></use></svg> Female
+                </label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="Country">Country</label>
+              <div class="control">
+                <svg aria-hidden="true"><use href="static/icons.svg#globe"></use></svg>
+                <select id="Country" name="Country" required>
+                  <option value="">Select your country</option>
+                  <option>Australia</option>
+                  <option>Canada</option>
+                  <option>France</option>
+                  <option>Germany</option>
+                  <option>India</option>
+                  <option>Mexico</option>
+                  <option>Turkey</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="USA">United States</option>
+                  <option value="Other">Other country</option>
+                </select>
+                <svg aria-hidden="true"><use href="static/icons.svg#down"></use></svg>
+              </div>
+            </div>
+            <div class="field">
+              <label for="Academic_Level">Academic level</label>
+              <div class="control">
+                <svg aria-hidden="true"><use href="static/icons.svg#cap"></use></svg>
+                <select id="Academic_Level" name="Academic_Level" required>
+                  <option value="">Select your level</option>
+                  <option value="High School">High school</option>
+                  <option>Undergraduate</option>
+                  <option>Graduate</option>
+                </select>
+                <svg aria-hidden="true"><use href="static/icons.svg#down"></use></svg>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="media-heading" hidden>
+            <h2 id="media-heading" tabindex="-1">Social media use</h2>
+            <div class="field">
+              <label for="Most_Used_Platform">Most used platform</label>
+              <div class="control">
+                <svg aria-hidden="true"><use href="static/icons.svg#phone"></use></svg>
+                <select id="Most_Used_Platform" name="Most_Used_Platform" required>
+                  <option value="">Select a platform</option>
+                  <option>Facebook</option>
+                  <option>Instagram</option>
+                  <option>KakaoTalk</option>
+                  <option>LINE</option>
+                  <option>LinkedIn</option>
+                  <option>Snapchat</option>
+                  <option>TikTok</option>
+                  <option value="Twitter">X (Twitter)</option>
+                  <option>VKontakte</option>
+                  <option>WeChat</option>
+                  <option>WhatsApp</option>
+                  <option>YouTube</option>
+                </select>
+                <svg aria-hidden="true"><use href="static/icons.svg#down"></use></svg>
+              </div>
+            </div>
+            <div class="field">
+              <label for="Purpose_Of_Use">Main reason for using social media</label>
+              <div class="control">
+                <svg aria-hidden="true"><use href="static/icons.svg#target"></use></svg>
+                <select id="Purpose_Of_Use" name="Purpose_Of_Use" required>
+                  <option value="">Select a reason</option>
+                  <option>Education</option>
+                  <option>Entertainment</option>
+                  <option>Networking</option>
+                  <option>News</option>
+                </select>
+                <svg aria-hidden="true"><use href="static/icons.svg#down"></use></svg>
+              </div>
+            </div>
+            <div class="field">
+              <label for="Avg_Daily_Usage_Hours">Daily time on social media (hours)</label>
+              <div class="control">
+                <svg aria-hidden="true"><use href="static/icons.svg#time"></use></svg>
+                <input id="Avg_Daily_Usage_Hours" name="Avg_Daily_Usage_Hours" type="number" inputmode="decimal"
+                  min="0" max="24" step="any" placeholder="e.g. 3.5…" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="Daily_Unlocks">Phone unlocks per day</label>
+              <div class="control">
+                <svg aria-hidden="true"><use href="static/icons.svg#unlock"></use></svg>
+                <input id="Daily_Unlocks" name="Daily_Unlocks" type="number" inputmode="numeric"
+                  min="0" step="1" placeholder="e.g. 80…" required>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="routine-heading" hidden>
+            <h2 id="routine-heading" tabindex="-1">Daily routine</h2>
+            <div class="field">
+              <label for="Study_Hours">Study time per day (hours)</label>
+              <div class="control">
+                <svg aria-hidden="true"><use href="static/icons.svg#book"></use></svg>
+                <input id="Study_Hours" name="Study_Hours" type="number" inputmode="decimal"
+                  min="0" max="24" step="any" placeholder="e.g. 4.5…" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="Physical_Activity_Hours">Physical activity per day (0–4 hours)</label>
+              <div class="control">
+                <svg aria-hidden="true"><use href="static/icons.svg#activity"></use></svg>
+                <input id="Physical_Activity_Hours" name="Physical_Activity_Hours" type="number" inputmode="decimal"
+                  min="0" max="4" step="any" placeholder="e.g. 1.5…" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="Sleep_Hours_Per_Night">Sleep per night (hours)</label>
+              <div class="control">
+                <svg aria-hidden="true"><use href="static/icons.svg#moon"></use></svg>
+                <input id="Sleep_Hours_Per_Night" name="Sleep_Hours_Per_Night" type="number" inputmode="decimal"
+                  min="0" max="24" step="any" placeholder="e.g. 7.5…" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="Stress_Level">Stress level</label>
+              <div class="control">
+                <svg aria-hidden="true"><use href="static/icons.svg#stress"></use></svg>
+                <select id="Stress_Level" name="Stress_Level" required>
+                  <option value="">Select stress level</option>
+                  <option>Low</option>
+                  <option>Medium</option>
+                  <option>High</option>
+                  <option value="Very High">Very high</option>
+                </select>
+                <svg aria-hidden="true"><use href="static/icons.svg#down"></use></svg>
+              </div>
+            </div>
+          </section>
+
+          <p id="request-error" role="alert"></p>
+          <div class="actions">
+            <button type="button" id="back" class="secondary" hidden><svg aria-hidden="true"><use href="static/icons.svg#arrow"></use></svg>Back</button>
+            <button type="submit" class="primary" aria-live="polite" aria-label="Continue to social media">
+              <span>Continue</span><svg aria-hidden="true"><use href="static/icons.svg#arrow"></use></svg>
+            </button>
+          </div>
+          <p class="assurance"><svg aria-hidden="true"><use href="static/icons.svg#lock"></use></svg>Your answers aren’t saved.</p>
+        </form>
+
+        <section id="result" aria-labelledby="score-heading" hidden>
+          <h2 id="score-heading" tabindex="-1">Your estimated score</h2>
+          <output id="score" aria-labelledby="score-heading"></output>
+          <p>Scores in the student dataset ranged from <strong>3.6 to 9.4</strong>. Your estimate reflects patterns in that data.</p>
+          <p id="age-note" hidden>Your age falls outside the dataset’s age range of 18–24. The estimate may be less reliable for you.</p>
+          <p class="notice">This score is for educational use only. It can’t diagnose a mental health condition.</p>
+          <div class="actions">
+            <button type="button" class="secondary" data-dialog="reset">Start over</button>
+            <button type="button" class="primary" id="edit">Edit answers</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="guide" aria-labelledby="guide-title">
+      <form method="dialog">
+        <button class="close" aria-label="Close"><svg aria-hidden="true"><use href="static/icons.svg#close"></use></svg></button>
+      </form>
+      <h2 id="guide-title">How it works</h2>
+      <p>Answer all 12 questions about your student profile, social media use, and daily routine. Use averages for a typical day. You can enter partial hours, such as 1.5 for 90 minutes.</p>
+      <p>Choose <strong>Get my score</strong> to see an estimate from a random forest model trained on student data. The dataset covers ages 18–24 and records gender as male or female. The model groups countries outside the list as “Other”.</p>
+      <p class="notice">The score reflects patterns in the dataset. It can’t tell you what causes changes in your mental health or provide a diagnosis.</p>
+    </dialog>
+    <dialog id="privacy" aria-labelledby="privacy-title">
+      <form method="dialog">
+        <button class="close" aria-label="Close"><svg aria-hidden="true"><use href="static/icons.svg#close"></use></svg></button>
+      </form>
+      <h2 id="privacy-title">Privacy</h2>
+      <p>Your answers stay on this page as you move between steps. When you select <strong>Get my score</strong>, the page sends them to the prediction server to calculate your estimate.</p>
+      <p>The app doesn’t save your answers or score. Choose <strong>Start over</strong> after viewing your score to clear the form.</p>
+    </dialog>
+    <dialog id="reset" aria-labelledby="reset-title">
+      <h2 id="reset-title">Clear your answers?</h2>
+      <p>Starting over clears all 12 answers and your estimated score.</p>
+      <form method="dialog" class="actions">
+        <button class="secondary" value="cancel" autofocus>Cancel</button>
+        <button class="primary" value="clear">Start over</button>
+      </form>
+    </dialog>
+  </body>
+</html>

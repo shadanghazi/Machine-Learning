@@ -7,7 +7,7 @@ Hi, I'm **Shadan Ghazi**. This repository is a collection of my machine learning
 | # | Project | Description | Tech | Demo |
 |---|---------|-------------|------|------|
 | 1 | [❤️ Heart Disease Prediction](./heart-disease-prediction) | Predicts heart disease from clinical data. Compared 5 classifiers; KNN scored best (88.6% accuracy, 0.899 F1) and was deployed as a web app. | Python, scikit-learn, Pandas | [Live app](https://heart-disease-prediction-sg.streamlit.app) |
-| 2 | _Coming soon_ | | | |
+| 2 | [🧠 Mental Health Score Predictor](./mental-health-score-predictor) | Estimates student mental health scores from social media use, daily habits, and stress. The random forest achieved a test R² of 0.878 and a mean absolute error of 0.347 points. | Python, scikit-learn, FastAPI, JavaScript | [Run locally](./mental-health-score-predictor/README.md#run-locally) |
 
 ## 🛠️ Skills & Tools
 
