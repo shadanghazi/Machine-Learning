@@ -1,5 +1,7 @@
 # 🧠 Mental Health Score Predictor
 
+**[Open the live app](https://mental-health-predictor-by-shadanghazi.onrender.com/)**
+
 **Mindwell** is a web app developed by [Shadan Ghazi](https://github.com/shadanghazi). It uses a random forest to estimate a student's mental health score from 12 answers about their background, social media use, daily routine, and stress.
 
 The score is an educational estimate. It cannot diagnose a mental health condition or establish what causes changes in wellbeing.
